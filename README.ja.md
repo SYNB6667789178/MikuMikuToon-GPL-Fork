@@ -1,15 +1,16 @@
 [中文](README.md) ｜ [English](README.en.md) ｜ **日本語**
 
-> **非公式改変版（GPL-3.0 準拠フォーク）**
+> **非公式改変版（GPL-3.0 フォーク）**
 >
 > このリポジトリは [MikuMikuToon 原プロジェクト](https://extensions.blender.org/add-ons/miku-miku-toon/) の**非公式改変版**であり、原作者 BVan / DEEPSEEK による公開・承認ではありません。
+> **改変日: 2026-12-20**（原版からの変更は本 README と git 履歴に記載）。
 > 強制レンダリング署名透かし、SHA-256 完全性チェック、および検証失敗時に画面を破損させる処理（モザイク・暗転・彩度低下）を完全に削除しました（透かしを薄くする・無効化する・回避するのではなく、削除しています）。
-> GPL v3 第 7 条末段および第 10 条に基づき、これらはプログラムの出力物と下流の利用者に対する許されない「さらなる制限」であり、受領者は削除できます。完全な根拠は [README.md](README.md#gpl-compliance) の GPL 準拠声明を参照してください。
+> より正確には、原プロジェクトの出力署名要件は GPL v3 第 7(b) 条が許容する範囲を超えており、第 7 条末段および第 10 条にいう「さらなる制限（further restriction）」に該当します。受領者はこれらの条項に基づき当該制限を削除できます。完全な根拠と公式 FAQ へのリンクは [README.md](README.md#gpl-compliance) の GPL 準拠声明を参照してください。
 >
 > 原プロジェクトの公開ページ（来歴確認用。本改変版の配布元ではありません）：https://extensions.blender.org/add-ons/miku-miku-toon/
 > 本改変版は**この GitHub リポジトリからのみ**配布されます。
 
-# MikuMikuToon（非公式 GPL-3.0 準拠改変版）
+# MikuMikuToon（非公式改変版）
 
 **MMD モデルを Blender でトゥーン（セルルック）にするアドオンの改変版。**
 
@@ -69,17 +70,25 @@ AgX / Filmic はトゥーンの色を洗い流し、明暗を平坦にしてし�
 
 ## ライセンスと素材
 
-* 本改変版は **GNU GPL v3** で公開されています。ライセンス全文はリポジトリ直下の
-  [`LICENSE`](LICENSE) に保持し、各ソースファイルの著作権表示（`© 2025 BVan / DEEPSEEK`）も保持しています。
+* 本改変版は **GNU GPL v3** で公開されています。リポジトリ直下の [`LICENSE`](LICENSE) は
+  原文のまま保持し、すべてのソースファイルに原プロジェクトの著作権表示
+  `© 2025 BVan / DEEPSEEK` を記載しています（独立した著作権行がなかった
+  `mmt_compat.py` には追記しましたが、互換ロジックは変更していません）。
 * 本フォークは、原プロジェクトの強制出力署名透かし、SHA-256 完全性チェック、検証失敗時の画面破損処理を
   **GPL v3 第 7 条末段および第 10 条**に基づいて削除したものです。原プロジェクトの出力署名要件は
-  7(b) が認める「著作者表示の保持」ではなく、プログラム出力物に対するさらなる制限でした。
+  7(b) が許容する範囲を超え、第 10 条にいうさらなる制限（further restriction）に該当します。
   本フォークはこの制限を弱めたり無効化・回避したりせず、完全に削除しています。
 * 公式参考：[GPL v3 第 7 条](https://www.gnu.org/licenses/gpl-3.0.html#section7) ·
   [GPL v3 第 10 条](https://www.gnu.org/licenses/gpl-3.0.html#section10) ·
-  [GNU GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html) ·
+  [GNU GPL FAQ: Is there some way that I can GPL the output people get from use of my program?](https://www.gnu.org/licenses/gpl-faq.html#GPLOutput) ·
+  [GNU GPL FAQ: In what cases is the output of a GPL program covered by the GPL too?](https://www.gnu.org/licenses/gpl-faq.html#WhatCaseIsOutputGPL) ·
+  [GNU GPL FAQ 一覧](https://www.gnu.org/licenses/gpl-faq.html) ·
   [Blender ライセンス情報](https://www.blender.org/about/license/)。
-* 本改変版は原作者による公開・承認ではありません。「GPL-3.0 Compliance Fork」という表示は
+* 同梱の `MikuMikuToonData/MikuMikuToonShading.blend` は未変更です。内部のノードグループ名
+  `BVToon_Shading` はシェーディング用ノードグループ名にすぎず、強制署名・透かし処理ではありません。
+  本改変版は実行時の強制透かし、SHA-256 完全性チェック、検証失敗時の画面破損処理のみを削除しており、
+  `.blend` バイナリは変更していません。
+* 本改変版は原作者による公開・承認ではありません。「Unofficial Modified Version」という表示は
   原版との混同を防ぐためのものです。
 * 本アドオンは MMD のモデル・テクスチャ・モーション・表情データを**一切含みません**。
   自作または適法に入手した素材で制作し公開する場合は、**素材それぞれの作者の利用規約**に

@@ -12,23 +12,25 @@
     泛光          添加/移除 + 游戏预设（可折叠）
     其它设置      描边粗细/颜色、目影、加算球面强度
 
-非官方 GPL-3.0 合规修改版：本文件属于 MikuMikuToon 的非官方修改版，不是原作者
-BVan / DEEPSEEK 发布。依据 GPL v3 第 7 条末段与第 10 条，已彻底移除原版的强制渲染
-署名水印、SHA-256 完整性校验及校验失败损毁画面逻辑（mmt_integrity.py 与
-mmt_damage.py 已删除），不是把水印调淡、关闭或绕过。原项目链接：
+非官方修改版（GPL-3.0 fork）修改说明，修改日期：2026-12-20：本文件属于 MikuMikuToon 的非官方
+修改版，不是原作者 BVan / DEEPSEEK 发布。原项目针对程序输出物的强制署名条款超出
+GPL v3 第 7(b) 条允许范围，并构成第 7 条末段与第 10 条意义上的“进一步限制”
+（further restriction）；依据该两条，已彻底移除原版的强制渲染署名水印、SHA-256
+完整性校验及校验失败损毁画面逻辑（mmt_integrity.py 与 mmt_damage.py 已删除），
+不是把水印调淡、关闭或绕过。原项目链接：
 https://extensions.blender.org/add-ons/miku-miku-toon/
 
 © 2025 BVan / DEEPSEEK（原作者版权声明保留）
 """
 
 bl_info = {
-    "name": "MikuMikuToon (GPL-3.0 Compliance Fork)",
-    "author": "BVan / DEEPSEEK (original); unofficial GPL-3.0 compliance fork",
+    "name": "MikuMikuToon (Unofficial Modified Version)",
+    "author": "BVan / DEEPSEEK (original); unofficial modified version",
     "version": (1, 10, 1),
     # 最低 4.3：节点组接口走 ``tree.interface`` / ``interface.new_socket()``，更早没有
     "blender": (4, 3, 0),
     "location": "3D视图 > N 面板 > Toon",
-    "description": "MMD 模型一键卡渲（非官方 GPL-3.0 合规修改版）：原生读取材质、一键套用、边缘预览、目影、泛光；已彻底移除强制署名水印、SHA-256 完整性校验与校验失败损毁画面逻辑。",
+    "description": "MMD 模型一键卡渲（非官方修改版）：原生读取材质、一键套用、边缘预览、目影、泛光；已彻底移除强制署名水印、SHA-256 完整性校验与校验失败损毁画面逻辑。",
     "category": "Material",
     "support": "COMMUNITY",
 }
@@ -92,7 +94,7 @@ def _prop(layout, holder, name, **kwargs):
 # ---------------------------------------------------------------------------
 
 class MIKUMIKUTOON_PT_panel(bpy.types.Panel):
-    bl_label = "MikuMikuToon 卡渲（GPL 合规修改版）"
+    bl_label = "MikuMikuToon 卡渲（非官方修改版）"
     bl_idname = "MIKUMIKUTOON_PT_panel"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
@@ -116,7 +118,7 @@ def _panel_body(self, context):
     """面板正文。做成模块级函数，审计里用假对象也能直接调。"""
     layout = self.layout
     box = layout.box()
-    box.label(text="MikuMikuToon 一键卡渲（GPL 合规修改版）", icon='SHADERFX')
+    box.label(text="MikuMikuToon 一键卡渲（非官方修改版）", icon='SHADERFX')
     _prop(box, context.scene, "mmt_mode", text="")
     row = box.row(align=True)
     row.scale_y = 1.5

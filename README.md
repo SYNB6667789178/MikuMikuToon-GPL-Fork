@@ -1,15 +1,16 @@
 **中文** ｜ [English](README.en.md) ｜ [日本語](README.ja.md)
 
-> **非官方修改版声明（GPL-3.0 合规 fork）**
+> **非官方修改版声明（GPL-3.0 fork）**
 >
 > 本仓库是 [MikuMikuToon 原项目](https://extensions.blender.org/add-ons/miku-miku-toon/) 的**非官方修改版**，并非原作者 BVan / DEEPSEEK 发布，也不代表原作者的立场或背书。
+> **修改日期：2026-12-20**（相对原版的修改内容见本 README 与 git 提交历史）。
 > 本修改版已彻底移除原版中的**强制渲染署名水印**、**SHA-256 完整性校验**，以及**校验失败时损毁画面（马赛克、压暗、去饱和）的逻辑**（不是把水印调淡、关闭或绕过）。
-> 依据 GNU GPL v3 第 7 条末段与第 10 条，这些针对程序输出物和下游用户的附加限制属于 GPL 不允许的“进一步限制”，接收者有权将其移除。完整依据见下文 [GPL 合规声明](#gpl-compliance)。
+> 更严谨的定性：原项目针对程序输出物的强制署名条款超出 GNU GPL v3 第 7(b) 条允许范围，并构成第 7 条末段与第 10 条意义上的“进一步限制”（further restriction）；依据这两条，接收者有权将其移除。完整依据、官方 FAQ 链接与声明原文见下文 [GPL 合规声明](#gpl-compliance)。
 >
 > 原项目来源（仅供追溯，不是本修改版的获取渠道）：https://extensions.blender.org/add-ons/miku-miku-toon/
 > 本修改版**只通过本 GitHub 仓库获取和分发**；Blender 扩展官网与原项目页面不提供本修改版。
 
-# MikuMikuToon（非官方 GPL-3.0 合规修改版）
+# MikuMikuToon（非官方修改版）
 
 **给 MMD 模型用的 Blender 卡渲（卡通渲染）插件修改版。**
 
@@ -64,26 +65,34 @@
 
 ## 许可与素材
 
-* 本修改版同样以 **GNU GPL v3** 发布，完整许可证全文保留在仓库根的 [`LICENSE`](LICENSE)。
-  原项目及本修改版中保留的代码版权归原作者 BVan / DEEPSEEK 所有（各源文件版权头与 `LICENSE` 均未删除）。
+* 本修改版同样以 **GNU GPL v3** 发布，仓库根的 [`LICENSE`](LICENSE) 全文保持原样未修改。
+  原项目版权归原作者 BVan / DEEPSEEK 所有；六个源文件顶部均含 `© 2025 BVan / DEEPSEEK`
+  版权声明（其中 `mmt_compat.py` 原缺独立版权行，已补上，未改动其兼容逻辑）。
 * 本修改版是依据 **GNU GPL v3 第 7 条末段与第 10 条**，对原项目附加条款进行的合规移除：
   原版强制渲染署名水印、SHA-256 完整性校验及校验失败损毁画面的逻辑已全部删除，
   不是把水印调淡、关闭或绕过，而是彻底移除该进一步限制。原项目附加的输出署名要求
   不属于 GPL v3 第 7(b) 条允许的“保留材料中或作品所显示法律声明中的作者署名”，
-  而是对程序输出物施加的进一步限制。
+  超出第 7(b) 条允许范围，并构成第 10 条意义上的进一步限制（further restriction）。
 * 相关官方参考：
   [GPL v3 第 7 条](https://www.gnu.org/licenses/gpl-3.0.html#section7) ·
   [GPL v3 第 10 条](https://www.gnu.org/licenses/gpl-3.0.html#section10) ·
-  [GNU GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html) ·
+  [GNU GPL FAQ: Is there some way that I can GPL the output people get from use of my program?](https://www.gnu.org/licenses/gpl-faq.html#GPLOutput) ·
+  [GNU GPL FAQ: In what cases is the output of a GPL program covered by the GPL too?](https://www.gnu.org/licenses/gpl-faq.html#WhatCaseIsOutputGPL) ·
+  [GNU GPL FAQ 总目录](https://www.gnu.org/licenses/gpl-faq.html) ·
   [Blender 官方许可说明](https://www.blender.org/about/license/)。
-* 本修改版**不是**原作者发布，也未获得原作者背书；插件名称中的“GPL-3.0 Compliance Fork”
-  与面板中的“GPL 合规修改版”仅用于避免与原作者版本混淆。
+* 原节点资产 `MikuMikuToonData/MikuMikuToonShading.blend` 未修改：其中内部节点组名
+  `BVToon_Shading` 只是着色节点组名称，不是强制署名/水印逻辑。本修改版仅移除运行时强制水印、
+  SHA-256 完整性校验及校验失败损毁画面的逻辑，未改动 `.blend` 二进制。
+* 本修改版**不是**原作者发布，也未获得原作者背书；插件名称与面板中的“非官方修改版
+  / Unofficial Modified Version”标识仅用于避免与原作者版本混淆。
 * 插件**不含**任何 MMD 模型、贴图、动作或表情数据。用自制或合法取得的素材出图、
   对外发布时，请遵守**素材各自作者的使用规范** —— 这一条比插件本身的许可更重要，
   详见 [`MMD-NOTICE.md`](../MMD-NOTICE.md)。
 
 <a id="gpl-compliance"></a>
 ## GPL 合规声明
+
+注：下方声明原文保持原样，其中“违反 GPL v3 第 7 条 / 第 10 条”的标题为原文措辞；本仓库采用的更严谨定性见上方“许可与素材”：原附加条款超出 GPL v3 第 7(b) 条允许范围，构成第 10 条意义上的 further restriction。依据第 7 条末段与第 10 条，接收者有权移除该条款。
 
 违反 GPL v3 第 7 条：附加条款越界
 GPL v3 第 7 条只允许版权持有人添加特定类型的附加条款，其中与署名相关的是 7(b)：要求保留“材料中”或“包含该材料的作品所显示的适当法律声明中的”作者署名。

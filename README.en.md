@@ -1,17 +1,18 @@
 [中文](README.md) ｜ **English** ｜ [日本語](README.ja.md)
 
-> **Unofficial modified version (GPL-3.0 compliance fork)**
+> **Unofficial modified version (GPL-3.0 fork)**
 >
 > This repository is an **unofficial modified version** of [MikuMikuToon](https://extensions.blender.org/add-ons/miku-miku-toon/). It is not published by or endorsed by the original author (BVan / DEEPSEEK).
+> **Modification date: 2026-12-20** (see this README and the git history for changes from the original).
 > It completely removes the forced render credit watermark, the SHA-256 integrity check, and the render-damage logic (mosaic, darkening, desaturation) triggered when verification fails — it does not merely lower, disable, or bypass the watermark.
-> Under GPL v3 §7 (final paragraph) and §10, those restrictions on program output and downstream users are further restrictions that GPL does not permit; recipients may remove them. See the full compliance statement in [README.md](README.md#gpl-compliance).
+> More precisely, the original output-credit requirement exceeds the scope of GPL v3 §7(b) and constitutes a further restriction within the meaning of GPL v3 §7 (final paragraph) and §10; recipients may remove it under those provisions. See the full compliance statement and official FAQ links in [README.md](README.md#gpl-compliance).
 >
 > Original project page (for provenance only; it does not distribute this modified version): https://extensions.blender.org/add-ons/miku-miku-toon/
 > This modified version is distributed **only through this GitHub repository**.
 
-# MikuMikuToon (Unofficial GPL-3.0 Compliance Fork)
+# MikuMikuToon (Unofficial Modified Version)
 
-**Toon shading for MMD models, in Blender — modified GPL compliance fork.**
+**Toon shading for MMD models, in Blender — unofficial modified version.**
 
 Import a `.pmx` / `.pmd` model into Blender, press one button, and it turns into the clean
 flat-shaded look MMD has — not by stacking a filter on top, but by **rebuilding a toon setup
@@ -68,20 +69,27 @@ switches it for you, because AgX / Filmic washes out the toon colours and flatte
 
 ## Licence and assets
 
-* This modified version is released under **GNU GPL v3**. The full licence text is kept in
-  [`LICENSE`](LICENSE) at the repository root, and the original copyright notices
-  (`© 2025 BVan / DEEPSEEK`) remain in the source files.
+* This modified version is released under **GNU GPL v3**. The full licence text in
+  [`LICENSE`](LICENSE) at the repository root is unchanged, and every source file now carries
+  the original copyright notice `© 2025 BVan / DEEPSEEK` (it was added to `mmt_compat.py`,
+  which originally had no separate copyright line; its compatibility logic was not changed).
 * This fork removes the original project's forced output-credit watermark, SHA-256 integrity check
-  and verification-failure render-damage logic as permitted by **GPL v3 §7 (final paragraph) and
-  §10**. The original output-credit requirement was not a permitted 7(b) notice-preservation term;
-  it was a further restriction on program output. This fork removes that restriction entirely
-  rather than weakening, disabling or bypassing it.
+  and verification-failure render-damage logic under **GPL v3 §7 (final paragraph) and §10**.
+  The original output-credit requirement exceeded what §7(b) permits and constituted a further
+  restriction within the meaning of §10. This fork removes that restriction entirely rather
+  than weakening, disabling or bypassing it.
 * Official references: [GPL v3 §7](https://www.gnu.org/licenses/gpl-3.0.html#section7) ·
   [GPL v3 §10](https://www.gnu.org/licenses/gpl-3.0.html#section10) ·
-  [GNU GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html) ·
+  [GNU GPL FAQ: Is there some way that I can GPL the output people get from use of my program?](https://www.gnu.org/licenses/gpl-faq.html#GPLOutput) ·
+  [GNU GPL FAQ: In what cases is the output of a GPL program covered by the GPL too?](https://www.gnu.org/licenses/gpl-faq.html#WhatCaseIsOutputGPL) ·
+  [GNU GPL FAQ index](https://www.gnu.org/licenses/gpl-faq.html) ·
   [Blender licence information](https://www.blender.org/about/license/).
+* The original node asset `MikuMikuToonData/MikuMikuToonShading.blend` is unmodified. Its
+  internal node-group name `BVToon_Shading` is only a shading node-group name, not
+  forced-credit/watermark logic. This fork removes only the runtime forced watermark, SHA-256
+  integrity check and verification-failure render-damage logic; the `.blend` binary was not changed.
 * This modified version is **not** published or endorsed by the original author; the
-  "GPL-3.0 Compliance Fork" label is used only to distinguish it from the original.
+  "Unofficial Modified Version" label is used only to distinguish it from the original.
 * The add-on contains **no** MMD models, textures, motions or expression data. When you publish
   renders made with your own or legally obtained assets, please follow **each asset author's own
   terms of use** — that matters more than this add-on's licence. See
