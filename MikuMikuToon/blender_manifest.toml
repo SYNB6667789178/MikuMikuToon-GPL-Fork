@@ -1,0 +1,31 @@
+# MikuMikuToon 非官方修改版（GPL-3.0 fork）的扩展清单
+# 修改日期：2026-12-20
+#
+# id 只用小写字母与下划线，避免与原项目的扩展 id 冲突；
+# 安装为 Blender 扩展后，模块路径由 id 决定。
+schema_version = "1.0.0"
+id = "mikumikutoon_gpl_fork"
+version = "1.10.1"
+name = "MikuMikuToon (Unofficial Modified Version)"
+tagline = "MMD toon shading add-on without forced watermark"
+maintainer = "江姐市井火锅 <jieshij@gmail.com>"
+
+# 支持的类型："add-on"、"theme"
+type = "add-on"
+
+# 代码实际使用 4.3 起才有的节点组接口，故与 __init__.py 的 bl_info["blender"] 保持一致
+blender_version_min = "4.3.0"
+
+# SPDX 许可标识，与原项目扩展页面（GPL-3.0-or-later）一致
+license = ["SPDX:GPL-3.0-or-later"]
+
+# 原作者版权声明保留；修改版维护者另列
+copyright = [
+    "2025 BVan / DEEPSEEK",
+    "2026 江姐市井火锅",
+]
+
+website = "https://github.com/SYNB6667789178/MikuMikuToon-GPL-Fork"
+
+[permissions]
+files = "Read model textures and the bundled shading asset"

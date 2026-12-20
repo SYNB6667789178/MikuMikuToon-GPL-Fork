@@ -24,15 +24,15 @@ from the model's own material data**.
 
 ### Requirements
 
-* **Blender 3.6 or newer** 
+* **Blender 4.3 or newer** (extension packages require Blender 4.2+ with the extension system; this add-on uses APIs introduced in 4.3)
 * The open-source add-on **[mmd_tools](https://extensions.blender.org/add-ons/mmd-tools/)** — importing MMD models relies on it
 
 ### Install the add-on
 
-1. Get this modified version **only from this GitHub repository**: download `MikuMikuToon-GPL-Fork-1.10.1.zip` from this repository's [Releases](../../releases) page, or download/clone this repository and zip it yourself. It is not distributed through Blender Extensions or the original project page
-2. In Blender: `Edit > Preferences > Add-ons`
+1. Get this modified version **only from this GitHub repository**: download `MikuMikuToon-GPL-Fork-1.10.1.zip` from this repository's [Releases](../../releases) page (its root already contains `blender_manifest.toml`, so it is a Blender 4.2+ extension package; no need to unpack and re-zip), or download/clone this repository and package it in the extension layout yourself. It is not distributed through Blender Extensions or the original project page
+2. In Blender: `Edit > Preferences > Extensions` (the Blender 4.2+ extension system)
 3. The dropdown arrow `v` in the top right → **Install from Disk**
-4. Pick the zip → tick the checkbox next to **MikuMikuToon**
+4. Pick the zip → enable **MikuMikuToon (Unofficial Modified Version)** in the extension list (extension id: `mikumikutoon_gpl_fork`)
 5. **Restart Blender**
 
 > **Why restart?** A running Blender does not reload add-on code. Without a restart the newly
@@ -42,14 +42,14 @@ from the model's own material data**.
 
 If you don't have it yet:
 
-`Edit > Preferences > Get Extensions` → search for `mmd_tools` → install and enable
+`Edit > Preferences > Extensions` → search for `mmd_tools` → install and enable
 
 ### Check that it worked
 
 Press `N` to open the sidebar — there is a **Toon** tab. Open it and you have the panel.
 
 **If the panel doesn't show up:**
-1. In Preferences, **untick "MikuMikuToon" and tick it again**
+1. In Preferences, **untick "MikuMikuToon (Unofficial Modified Version)" and tick it again**
 2. If that doesn't help, restart Blender
 3. Read the lines starting with `[MikuMikuToon]` in the system console — the add-on prints
    what is missing and what to do about it
@@ -88,6 +88,14 @@ switches it for you, because AgX / Filmic washes out the toon colours and flatte
   internal node-group name `BVToon_Shading` is only a shading node-group name, not
   forced-credit/watermark logic. This fork removes only the runtime forced watermark, SHA-256
   integrity check and verification-failure render-damage logic; the `.blend` binary was not changed.
+* The release archive is a Blender 4.2+ extension package: `blender_manifest.toml` and
+  `__init__.py` sit directly at the archive root. Extension id `mikumikutoon_gpl_fork`, display
+  name `MikuMikuToon (Unofficial Modified Version)`, minimum Blender 4.3, SPDX licence
+  `GPL-3.0-or-later` (matching the original project's extension page), and a `files` permission
+  for reading model textures and the bundled shading asset. To build from the source directory
+  with `blender --command extension build`, first rename `MikuMikuToon` to
+  `mikumikutoon_gpl_fork` so the folder name matches the manifest id; the release zip is
+  already packaged correctly.
 * This modified version is **not** published or endorsed by the original author; the
   "Unofficial Modified Version" label is used only to distinguish it from the original.
 * The add-on contains **no** MMD models, textures, motions or expression data. When you publish

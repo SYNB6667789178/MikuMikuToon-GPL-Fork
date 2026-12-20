@@ -23,15 +23,15 @@
 
 ### 需要什么
 
-* **Blender 3.6 或更新版本**
+* **Blender 4.3 或更新版本**（扩展包需要 Blender 4.2+ 的扩展系统；本插件用到 4.3 才有的接口）
 * 开源插件 **[mmd_tools](https://extensions.blender.org/add-ons/mmd-tools/)** —— 导入 MMD 模型要靠它
 
 ### 装插件
 
-1. **只从本 GitHub 仓库获取本修改版**：从本仓库 [Releases](../../releases) 页面下载 `MikuMikuToon-GPL-Fork-1.10.1.zip`，或下载/克隆本仓库源码后自行打包为 zip（本修改版不在 Blender 扩展官网或原项目页面发布）
-2. 打开 Blender：`编辑 > 偏好设置 > 附加组件`
+1. **只从本 GitHub 仓库获取本修改版**：从本仓库 [Releases](../../releases) 页面下载 `MikuMikuToon-GPL-Fork-1.10.1.zip`（zip 根目录已含 `blender_manifest.toml`，是 Blender 4.2+ 扩展包，不需解压后再压）；或下载/克隆本仓库源码后按扩展格式自行打包（本修改版不在 Blender 扩展官网或原项目页面发布）
+2. 打开 Blender：`编辑 > 偏好设置 > 扩展`（Blender 4.2+ 的扩展系统）
 3. 右上角的下拉箭头 `v` → **从磁盘安装**
-4. 选那个 zip → 勾上 **MikuMikuToon** 左边的复选框
+4. 选那个 zip → 在扩展列表中启用 **MikuMikuToon (Unofficial Modified Version)**（扩展 id：`mikumikutoon_gpl_fork`）
 5. **重启 Blender**
 
 > **为什么要重启**：正在运行的 Blender 不会重新加载插件代码。不重启的话，
@@ -41,14 +41,14 @@
 
 如果你还没装：
 
-`编辑 > 偏好设置 > 获取扩展` → 搜 `mmd_tools` → 安装并启用
+`编辑 > 偏好设置 > 扩展` → 搜 `mmd_tools` → 安装并启用
 
 ### 确认装好了
 
 按 `N` 打开侧栏，页签栏里有一个 **Toon**。点开就是插件面板。
 
 **万一没看到面板**：
-1. 在偏好设置里把「MikuMikuToon」**取消勾选再重新勾上**
+1. 在偏好设置里把「MikuMikuToon (Unofficial Modified Version)」**取消勾选再重新勾上**
 2. 还不行就重启 Blender
 3. 看系统控制台里 `[MikuMikuToon]` 开头的行 —— 插件会自己把「缺了什么、怎么办」打出来
 4. 也可以在 Python 控制台敲 `bpy.ops.mikumikutoon.selfcheck()`，它会打一份完整自检报告
@@ -83,6 +83,12 @@
 * 原节点资产 `MikuMikuToonData/MikuMikuToonShading.blend` 未修改：其中内部节点组名
   `BVToon_Shading` 只是着色节点组名称，不是强制署名/水印逻辑。本修改版仅移除运行时强制水印、
   SHA-256 完整性校验及校验失败损毁画面的逻辑，未改动 `.blend` 二进制。
+* 发行包是 Blender 4.2+ 扩展格式，zip 根目录直接包含 `blender_manifest.toml` 与 `__init__.py`：
+  扩展 id 为 `mikumikutoon_gpl_fork`，显示名为 `MikuMikuToon (Unofficial Modified Version)`，
+  最低 Blender 4.3，SPDX 许可标识为 `GPL-3.0-or-later`（与原项目扩展页面的许可一致），
+  并声明 `files` 权限用于读取模型贴图与随附的着色资产。
+  若要用官方 `blender --command extension build` 从源码目录构建，需先将 `MikuMikuToon`
+  目录重命名为与 id 一致的 `mikumikutoon_gpl_fork`；Release 里的 zip 已按扩展格式打包好。
 * 本修改版**不是**原作者发布，也未获得原作者背书；插件名称与面板中的“非官方修改版
   / Unofficial Modified Version”标识仅用于避免与原作者版本混淆。
 * 插件**不含**任何 MMD 模型、贴图、动作或表情数据。用自制或合法取得的素材出图、

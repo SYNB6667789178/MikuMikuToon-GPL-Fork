@@ -24,15 +24,15 @@
 
 ### 必要なもの
 
-* **Blender 3.6 以降**
+* **Blender 4.3 以降**（拡張機能パッケージには Blender 4.2 以降の拡張システムが必要。本アドオンは 4.3 で追加された API を使用）
 * オープンソースのアドオン **[mmd_tools](https://extensions.blender.org/add-ons/mmd-tools/)** —— MMD モデルの読み込みに必要です
 
 ### アドオンのインストール
 
-1. 本改変版は**この GitHub リポジトリからのみ**入手してください：このリポジトリの [Releases](../../releases) から `MikuMikuToon-GPL-Fork-1.10.1.zip` をダウンロードするか、リポジトリをダウンロード/クローンして zip にまとめます。Blender 拡張機能サイトや原プロジェクトのページでは本改変版を配布していません
-2. Blender で：`編集 > プリファレンス > アドオン`
+1. 本改変版は**この GitHub リポジトリからのみ**入手してください：このリポジトリの [Releases](../../releases) から `MikuMikuToon-GPL-Fork-1.10.1.zip` をダウンロードします（zip ルートに `blender_manifest.toml` を含む Blender 4.2+ 拡張機能パッケージです。展開して圧縮し直す必要はありません）。またはリポジトリをダウンロード/クローンし、拡張機能のレイアウトで自分でパッケージ化します。Blender 拡張機能サイトや原プロジェクトのページでは本改変版を配布していません
+2. Blender で：`編集 > プリファレンス > 拡張機能`
 3. 右上のドロップダウン矢印 `v` → **ディスクからインストール**
-4. zip を選択 → **MikuMikuToon** の左のチェックボックスを入れます
+4. zip を選択 → 拡張機能一覧で **MikuMikuToon (Unofficial Modified Version)** を有効化（拡張機能 id: `mikumikutoon_gpl_fork`）
 5. **Blender を再起動**
 
 > **なぜ再起動が必要か**：起動中の Blender はアドオンのコードを再読み込みしません。
@@ -42,14 +42,14 @@
 
 まだ入っていない場合：
 
-`編集 > プリファレンス > 拡張機能を取得` → `mmd_tools` を検索 → インストールして有効化
+`編集 > プリファレンス > 拡張機能` → `mmd_tools` を検索 → インストールして有効化
 
 ### 入ったかどうかの確認
 
 `N` でサイドバーを開くと、タブに **Toon** があります。開けばアドオンのパネルです。
 
 **パネルが見当たらない場合：**
-1. プリファレンスで「MikuMikuToon」の**チェックを外して、もう一度入れる**
+1. プリファレンスで「MikuMikuToon (Unofficial Modified Version)」の**チェックを外して、もう一度入れる**
 2. それでも駄目なら Blender を再起動
 3. システムコンソールの `[MikuMikuToon]` で始まる行を見てください ——
    何が足りないか、どうすればよいかをアドオン自身が出力します
@@ -88,6 +88,14 @@ AgX / Filmic はトゥーンの色を洗い流し、明暗を平坦にしてし�
   `BVToon_Shading` はシェーディング用ノードグループ名にすぎず、強制署名・透かし処理ではありません。
   本改変版は実行時の強制透かし、SHA-256 完全性チェック、検証失敗時の画面破損処理のみを削除しており、
   `.blend` バイナリは変更していません。
+* 配布 zip は Blender 4.2+ 拡張機能パッケージで、zip ルートに `blender_manifest.toml` と
+  `__init__.py` を直接含みます。拡張機能 id は `mikumikutoon_gpl_fork`、表示名は
+  `MikuMikuToon (Unofficial Modified Version)`、最低 Blender 4.3、SPDX ライセンス識別子は
+  `GPL-3.0-or-later`（原プロジェクトの拡張機能ページのライセンスと一致）、モデルのテクスチャと
+  同梱のシェーディングアセットを読むための `files` 権限を宣言しています。
+  公式の `blender --command extension build` をソースディレクトリから使う場合は、
+  ディレクトリ名を id に合わせて `MikuMikuToon` から `mikumikutoon_gpl_fork` に変更してください。
+  Release の zip は拡張形式で正しくパッケージ済みです。
 * 本改変版は原作者による公開・承認ではありません。「Unofficial Modified Version」という表示は
   原版との混同を防ぐためのものです。
 * 本アドオンは MMD のモデル・テクスチャ・モーション・表情データを**一切含みません**。
